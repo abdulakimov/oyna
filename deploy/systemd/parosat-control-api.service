@@ -1,0 +1,28 @@
+﻿[Unit]
+Description=Parosat Control API
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=parosat
+Group=parosat
+WorkingDirectory=/opt/parosat
+EnvironmentFile=/opt/parosat/deploy/env/control-api.env
+ExecStart=/usr/bin/node /opt/parosat/apps/control-api/dist/index.js
+Restart=always
+RestartSec=2s
+TimeoutStartSec=30s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/parosat
+LimitNOFILE=262144
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

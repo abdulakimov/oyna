@@ -1,0 +1,27 @@
+﻿{
+  "name": "@parosat/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "parosat-agent": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@parosat/config": "workspace:*",
+    "@parosat/logger": "workspace:*",
+    "@parosat/protocol": "workspace:*",
+    "undici": "^7.5.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3"
+  }
+}

@@ -1,0 +1,11 @@
+﻿{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "apps/**/*.ts",
+    "packages/**/*.ts",
+    "eslint.config.mjs"
+  ]
+}
